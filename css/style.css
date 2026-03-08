@@ -1,0 +1,275 @@
+/* --- CONFIGURATION & VARIABLES --- */
+:root {
+    --primary-color: #ff758c;
+    --secondary-color: #6a0572;
+    --accent-color: #ffb3c6;
+    --bg-light: #fff5f7;
+    --bg-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    --text-color: #4a4a4a;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-light);
+}
+
+/* --- UTILITAIRES --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+
+.btn-primary {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+}
+
+.btn-primary:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* --- SYSTEME DE CARTES (CARDS) --- */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 117, 140, 0.15);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* --- NAVIGATION --- */
+.navbar {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 15px 0;
+    flex-wrap: wrap; /* Pour mobile */
+}
+
+.navbar ul li { margin: 0 15px; }
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navbar ul li a:hover { color: var(--primary-color); }
+
+/* --- SECTIONS GLOBALES --- */
+.page-section {
+    padding: 100px 0;
+}
+
+.bg-light { background-color: var(--bg-light); }
+.bg-gradient { background: var(--bg-gradient); }
+
+.section-title {
+    text-align: center;
+    color: var(--secondary-color);
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- SECTION 1: HERO (ACCUEIL) --- */
+.hero-section {
+    position: relative;
+    height: 100vh; /* Prend tout l'écran */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-gradient);
+    overflow: hidden;
+    padding-top: 60px; /* Compense la navbar */
+}
+
+#petal-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 600px;
+    animation: fadeInScale 0.8s ease-out forwards;
+}
+
+.img-wrapper { margin-bottom: 20px; }
+
+.profile-img {
+    width: 180px; height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.elegant-name {
+    font-family: 'Dancing Script', cursive;
+    color: var(--secondary-color);
+    font-size: 3.5rem;
+}
+
+.subtitle {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* --- SECTION 2: PROFIL --- */
+.profil-grid, .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.info-list { list-style: none; }
+.info-list li {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.info-list li:last-child { border-bottom: none; }
+.icon { margin-right: 10px; }
+
+/* --- SECTION 3: PARCOURS (TIMELINE EN CARTES) --- */
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    border-top: 5px solid var(--primary-color);
+}
+
+.timeline-date {
+    background: var(--primary-color);
+    color: white;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* --- TAGS & BARRES DE COMPÉTENCES --- */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.tag {
+    background: var(--bg-light);
+    color: var(--secondary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+    border: 1px solid var(--accent-color);
+}
+
+.quality-tag {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+}
+
+.skill-bar { margin-top: 20px; }
+.skill-name { font-weight: 600; }
+.bar-bg {
+    width: 100%;
+    background: #eee;
+    height: 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+}
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+    border-radius: 10px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .profil-grid, .skills-grid { grid-template-columns: 1fr; }
+    .hero-section { height: auto; padding: 120px 20px 60px; }
+    .elegant-name { font-size: 2.8rem; }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.petal {
+    position: absolute;
+    background-color: var(--primary-color);
+    border-radius: 15px 0 15px 0;
+    opacity: 0.8;
+    box-shadow: 0 0 5px rgba(255, 117, 140, 0.5);
+}
